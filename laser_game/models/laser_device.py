@@ -133,6 +133,15 @@ class LaserDevice(models.Model):
     ###################################
 
     def action_connect(self):
+        """
+        NOTE: individual helmets/vests/guns are NOT connected to Odoo
+        directly over BLE - only the receiver (see `laser.bridge`) is.
+        The receiver then talks to all equipment over its own wireless
+        protocol, addressing each piece of equipment by player number.
+        This button only marks the equipment as "in use" in Odoo; the
+        real BLE connection is made once, on the receiver's record
+        (Laser Game > Bridges), via its Connect button.
+        """
 
         self.write({
             "connected": True,

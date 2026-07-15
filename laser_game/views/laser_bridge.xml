@@ -7,8 +7,8 @@
             <list>
                 <field name="name"/>
                 <field name="arena_id"/>
-                <field name="ip_address"/>
-                <field name="port"/>
+                <field name="ble_name"/>
+                <field name="ble_address"/>
                 <field name="device_count"/>
                 <field name="online"/>
                 <field name="last_ping"/>
@@ -21,21 +21,43 @@
         <field name="model">laser.bridge</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button
+                            name="action_scan"
+                            type="object"
+                            string="Scan"
+                            class="btn-secondary"/>
+                    <button
+                            name="action_connect"
+                            type="object"
+                            string="Connect"
+                            class="btn-primary"
+                            invisible="online"/>
+                    <button
+                            name="action_disconnect"
+                            type="object"
+                            string="Disconnect"
+                            invisible="not online"/>
+                </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="name"/>
                             <field name="arena_id"/>
                             <field name="online"/>
-                            <field name="version"/>
                             <field name="last_ping"/>
                         </group>
                         <group>
-                            <field name="ip_address"/>
-                            <field name="port"/>
-                            <field name="token" password="True"/>
+                            <field name="ble_name"/>
+                            <field name="ble_address"/>
+                            <field name="ble_version"/>
                             <field name="device_count"/>
                         </group>
+                    </group>
+                    <group string="Remote bridge machine (optional, not used by direct BLE)">
+                        <field name="ip_address"/>
+                        <field name="port"/>
+                        <field name="token" password="True"/>
                     </group>
                     <notebook>
                         <page string="Devices">

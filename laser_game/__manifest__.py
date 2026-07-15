@@ -36,9 +36,9 @@
     #         "laser_game/static/src/scss/dashboard.scss",
     #     ],
     # },
-    # "external_dependencies": {
-    #     "python": [],
-    # },
+    "external_dependencies": {
+        "python": ["bleak"],
+    },
     "installable": True,
     "application": True,
     'auto_install': False,

@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import logging
 
 from odoo import http
 from odoo.http import request
 
-from ..services.ble_gateway import BLEGateway
+from ..services.ble_runtime import BLERuntime
+from ..services.ble_gateway import LaserDevice
 from ..services.game_engine import GameEngine, Team
 from ..services.match_timer import MatchTimer
 from ..services.packet_builder import StartGameConfig
@@ -17,7 +17,15 @@ from ..services.score_board import ScoreBoard
 _logger = logging.getLogger(__name__)
 
 
-gateway = BLEGateway()
+# NOTE: Odoo's HTTP workers dispatch requests synchronously - a route
+# declared as `async def` is never awaited by the framework, it just
+# returns an un-run coroutine object, which silently breaks the endpoint.
+# All routes below are therefore plain `def` and rely on `BLERuntime`
+# (a single background thread with its own persistent asyncio loop) to
+# talk to the BLE receiver, so the connection also survives between
+# separate HTTP requests.
+
+runtime = BLERuntime.instance()
 engine = GameEngine()
 scoreboard = ScoreBoard(engine)
 timer = None
@@ -35,9 +43,9 @@ class LaserGameAPI(http.Controller):
         type="jsonrpc",
         methods=["POST"],
     )
-    async def devices(self):
+    def devices(self):
 
-        devices = await gateway.scan()
+        devices = runtime.scan()
 
         return [
             {
@@ -58,16 +66,26 @@ class LaserGameAPI(http.Controller):
         type="jsonrpc",
         methods=["POST"],
     )
-    async def connect(self, address):
+    def connect(self, address):
 
-        devices = await gateway.scan()
+        devices = runtime.scan()
 
         device = next(
-            x for x in devices
-            if x.address == address
+            (x for x in devices if x.address == address),
+            None,
         )
 
-        await gateway.connect(device)
+        if device is None:
+            # Already known (e.g. picked earlier) - connect directly
+            # instead of failing just because it's not advertising in
+            # this particular scan window.
+            device = LaserDevice(
+                name="",
+                address=address,
+                version="old",
+            )
+
+        runtime.connect(device)
 
         return {
             "success": True,
@@ -83,9 +101,9 @@ class LaserGameAPI(http.Controller):
         type="jsonrpc",
         methods=["POST"],
     )
-    async def disconnect(self):
+    def disconnect(self):
 
-        await gateway.disconnect()
+        runtime.disconnect()
 
         return {
             "success": True,
@@ -101,7 +119,7 @@ class LaserGameAPI(http.Controller):
         type="jsonrpc",
         methods=["POST"],
     )
-    async def start(
+    def start(
         self,
         red_players,
         blue_players,
@@ -133,14 +151,14 @@ class LaserGameAPI(http.Controller):
             countdown_minutes=minutes,
         )
 
-        await gateway.start_game(
+        runtime.start_game(
             red_players,
             cfg,
         )
 
         cfg.team = 1
 
-        await gateway.start_game(
+        runtime.start_game(
             blue_players,
             cfg,
         )
@@ -165,11 +183,11 @@ class LaserGameAPI(http.Controller):
         type="jsonrpc",
         methods=["POST"],
     )
-    async def stop(self):
+    def stop(self):
 
         players = list(engine.players.keys())
 
-        await gateway.stop_game(players)
+        runtime.stop_game(players)
 
         engine.stop()
 

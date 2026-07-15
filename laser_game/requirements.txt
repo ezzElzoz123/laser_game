@@ -1,0 +1,12 @@
+# Required on the machine that RUNS THE ODOO SERVER PROCESS for real BLE
+# connectivity to the laser-tag receiver. Odoo does not install this
+# automatically - you must install it yourself in the same Python
+# environment Odoo runs in, e.g.:
+#
+#   pip install -r requirements.txt
+#
+# (inside your venv, or with --break-system-packages if you use the
+# system Python). Without it, Scan/Connect will raise a clear error
+# instead of failing silently.
+
+bleak>=0.22
