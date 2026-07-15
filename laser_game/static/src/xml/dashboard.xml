@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="laser_game.Dashboard" owl="1">
+
+        <div class="o_laser_dashboard">
+
+            <!-- ===================================== -->
+            <!-- Header -->
+            <!-- ===================================== -->
+
+            <div class="dashboard_header">
+
+                <div class="match_title">
+                    <h2>Laser Tag Dashboard</h2>
+                </div>
+
+                <div class="match_timer">
+
+                    <span t-if="state.running">
+                        LIVE
+                    </span>
+
+                    <span t-else="">
+                        STOPPED
+                    </span>
+
+                </div>
+
+                <div class="match_actions">
+
+                    <button
+                        class="btn btn-success"
+                        t-on-click="startMatch">
+
+                        Start Match
+
+                    </button>
+
+                    <button
+                        class="btn btn-danger"
+                        t-on-click="stopMatch">
+
+                        Stop Match
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- Teams -->
+            <!-- ===================================== -->
+
+            <div class="teams_container">
+
+                <!-- RED -->
+
+                <div class="team_card red">
+
+                    <h3>🔴 RED TEAM</h3>
+
+                    <div class="team_score">
+
+                        <span t-esc="state.red.score"/>
+
+                    </div>
+
+                    <div class="team_stats">
+
+                        <div>
+
+                            Players
+
+                            <strong t-esc="state.red.players"/>
+
+                        </div>
+
+                        <div>
+
+                            Alive
+
+                            <strong t-esc="state.red.alive"/>
+
+                        </div>
+
+                        <div>
+
+                            Dead
+
+                            <strong t-esc="state.red.dead"/>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- BLUE -->
+
+                <div class="team_card blue">
+
+                    <h3>🔵 BLUE TEAM</h3>
+
+                    <div class="team_score">
+
+                        <span t-esc="state.blue.score"/>
+
+                    </div>
+
+                    <div class="team_stats">
+
+                        <div>
+
+                            Players
+
+                            <strong t-esc="state.blue.players"/>
+
+                        </div>
+
+                        <div>
+
+                            Alive
+
+                            <strong t-esc="state.blue.alive"/>
+
+                        </div>
+
+                        <div>
+
+                            Dead
+
+                            <strong t-esc="state.blue.dead"/>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- Winner -->
+            <!-- ===================================== -->
+
+            <div
+                class="winner_box"
+                t-if="state.winner">
+
+                Winner :
+
+                <strong t-esc="state.winner"/>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- Main -->
+            <!-- ===================================== -->
+
+            <div class="dashboard_body">
+
+                <!-- Leaderboard -->
+
+                <div class="leaderboard">
+
+                    <h3>Leaderboard</h3>
+
+                    <table class="table table-striped">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>#</th>
+
+                                <th>Player</th>
+
+                                <th>Team</th>
+
+                                <th>K</th>
+
+                                <th>D</th>
+
+                                <th>Hits</th>
+
+                                <th>HP</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr
+                                t-foreach="state.leaderboard"
+                                t-as="player"
+                                t-key="player.player_id">
+
+                                <td>
+
+                                    <span t-esc="player.rank"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.player_id"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.team"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.kills"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.deaths"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.hits"/>
+
+                                </td>
+
+                                <td>
+
+                                    <span t-esc="player.hp"/>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Right Panel -->
+
+                <div class="right_panel">
+
+                    <!-- MVP -->
+
+                    <div
+                        class="mvp_card"
+                        t-if="state.mvp">
+
+                        <h3>🏆 MVP</h3>
+
+                        <div>
+
+                            Player
+
+                            <strong t-esc="state.mvp.player"/>
+
+                        </div>
+
+                        <div>
+
+                            Team
+
+                            <strong t-esc="state.mvp.team"/>
+
+                        </div>
+
+                        <div>
+
+                            Kills
+
+                            <strong t-esc="state.mvp.kills"/>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Kill Feed -->
+
+                    <div class="kill_feed">
+
+                        <h3>Live Feed</h3>
+
+                        <div
+                            t-foreach="state.events"
+                            t-as="event"
+                            t-key="event.time">
+
+                            <div class="event_item">
+
+                                <span class="event_time">
+
+                                    <t t-esc="event.time"/>
+
+                                </span>
+
+                                <span>
+
+                                    <t t-esc="event.message"/>
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </t>
+
+</templates>

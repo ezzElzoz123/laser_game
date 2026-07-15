@@ -1,0 +1,224 @@
+<odoo>
+
+    <!-- list -->
+
+    <record id="laser_match_list" model="ir.ui.view">
+        <field name="name">laser.match.list</field>
+        <field name="model">laser.match</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'running'"
+                  decoration-muted="state in ('cancelled',)"
+                  decoration-info="state == 'finished'">
+
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="arena_id"/>
+                <field name="game_mode"/>
+                <field name="total_players"/>
+                <field name="red_score"/>
+                <field name="blue_score"/>
+                <field name="state"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Form -->
+
+    <record id="laser_match_form" model="ir.ui.view">
+        <field name="name">laser.match.form</field>
+        <field name="model">laser.match</field>
+        <field name="arch" type="xml">
+
+            <form>
+
+                <header>
+
+                    <button name="action_prepare"
+                            type="object"
+                            string="Prepare"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_start"
+                            type="object"
+                            string="Start"
+                            class="btn-primary"
+                            invisible="state != 'ready'"/>
+
+                    <button name="action_pause"
+                            type="object"
+                            string="Pause"
+                            invisible="state != 'running'"/>
+
+                    <button name="action_resume"
+                            type="object"
+                            string="Resume"
+                            invisible="state != 'paused'"/>
+
+                    <button name="action_finish"
+                            type="object"
+                            string="Finish"
+                            invisible="state not in ('running','paused')"/>
+
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            invisible="state in ('finished','cancelled')"/>
+
+                    <button name="action_reset"
+                            type="object"
+                            string="Reset"/>
+
+                    <field name="state"
+                           widget="statusbar"/>
+
+                </header>
+
+                <sheet>
+
+                    <field name="sale_order_payment_status" invisible="1"/>
+
+                    <widget name="web_ribbon"
+                            title="Payment Required"
+                            bg_color="text-bg-danger"
+                            invisible="sale_order_payment_status == 'paid'"/>
+
+                    <group>
+
+                        <group>
+
+                            <field name="sale_order_id"/>
+
+                            <field name="arena_id"/>
+
+                            <field name="game_mode"/>
+
+                            <field name="duration"/>
+
+                            <field name="countdown"/>
+
+                        </group>
+
+                        <group>
+
+                            <field name="health"/>
+
+                            <field name="shield"/>
+
+                            <field name="lives"/>
+
+                            <field name="friendly_fire"/>
+
+                            <field name="night_mode"/>
+
+                            <field name="respawn"/>
+
+                        </group>
+
+                    </group>
+
+                    <notebook>
+
+                        <page string="Players">
+                            <field name="player_ids">
+                                <list editable="bottom">
+                                    <field name="number"/>
+                                    <field name="partner_id"/>
+                                    <field name="nickname"/>
+                                    <field name="team_id"/>
+                                    <field name="helmet_device_id"/>
+                                    <field name="vest_device_id"/>
+                                    <field name="gun_device_id"/>
+                                    <field name="ready"/>
+                                    <field name="connected"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Teams">
+                            <field name="team_ids"/>
+                        </page>
+
+                        <page string="Events">
+                            <field name="event_ids" readonly="1">
+                                <list>
+                                    <field name="event_time"/>
+                                    <field name="event_type"/>
+                                    <field name="shooter_player_id"/>
+                                    <field name="target_player_id"/>
+                                    <field name="health_after"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Dashboard">
+
+                            <group>
+
+                                <field name="total_players"/>
+
+                                <field name="connected_players"/>
+
+                                <field name="alive_players"/>
+
+                                <field name="red_score"/>
+
+                                <field name="blue_score"/>
+
+                                <field name="winner_team_id"/>
+
+                            </group>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+
+        </field>
+    </record>
+
+    <!-- Search -->
+
+    <record id="laser_match_search" model="ir.ui.view">
+        <field name="name">laser.match.search</field>
+        <field name="model">laser.match</field>
+        <field name="arch" type="xml">
+            <search>
+
+                <field name="name"/>
+                <field name="sale_order_id"/>
+                <field name="arena_id"/>
+
+                <filter name="running"
+                        string="Running"
+                        domain="[('state', '=', 'running')]"/>
+
+                <filter name="finished"
+                        string="Finished"
+                        domain="[('state', '=', 'finished')]"/>
+
+                <filter name="group_arena"
+                        string="Arena"
+                        context="{'group_by': 'arena_id'}"/>
+
+                <filter name="group_state"
+                        string="State"
+                        context="{'group_by': 'state'}"/>
+
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+
+    <record id="laser_match_action" model="ir.actions.act_window">
+        <field name="name">Matches</field>
+        <field name="res_model">laser.match</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,92 @@
+<odoo>
+    <data>
+        <record id="view_laser_arena_list" model="ir.ui.view">
+            <field name="name">laser.arena.list</field>
+            <field name="model">laser.arena</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="max_players"/>
+                    <field name="current_match_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_laser_arena_form" model="ir.ui.view">
+            <field name="name">laser.arena.form</field>
+            <field name="model">laser.arena</field>
+            <field name="arch" type="xml">
+
+                <form>
+
+                    <sheet>
+
+                        <group>
+
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="active"/>
+                            </group>
+
+                            <group>
+                                <field name="max_players"/>
+                                <field name="max_teams"/>
+                                <field name="current_match_count" readonly="1"/>
+                            </group>
+
+                        </group>
+
+                        <notebook>
+
+                            <page string="Notes">
+                                <field name="notes"/>
+                            </page>
+
+                            <page string="Matches">
+                                <field name="sale_order_ids"/>
+                            </page>
+
+                        </notebook>
+
+                    </sheet>
+
+                </form>
+
+            </field>
+        </record>
+
+        <record id="view_laser_arena_search" model="ir.ui.view">
+            <field name="name">laser.arena.search</field>
+            <field name="model">laser.arena</field>
+            <field name="arch" type="xml">
+                <search>
+
+                    <field name="name"/>
+
+                    <filter
+                            name="active"
+                            string="Active"
+                            domain="[('active','=',True)]"/>
+
+                </search>
+            </field>
+        </record>
+
+        <record
+                id="laser_arena_action"
+                model="ir.actions.act_window">
+
+            <field name="name">Arenas</field>
+
+            <field name="res_model">laser.arena</field>
+
+            <field name="view_mode">list,form</field>
+
+        </record>
+    </data>
+
+
+</odoo>

@@ -1,0 +1,21 @@
+<odoo>
+
+    <record id="module_category_laser_game" model="ir.module.category">
+        <field name="name">Laser Game</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <record id="group_laser_game_user" model="res.groups">
+        <field name="name">Operator</field>
+<!--        <field name="category_id" ref="module_category_laser_game"/>-->
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_laser_game_manager" model="res.groups">
+        <field name="name">Manager</field>
+<!--        <field name="category_id" ref="module_category_laser_game"/>-->
+        <field name="implied_ids" eval="[(4, ref('group_laser_game_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

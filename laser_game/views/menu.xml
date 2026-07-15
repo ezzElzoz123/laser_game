@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_laser_game_root"
+              name="Laser Game"
+              sequence="60"/>
+
+    <menuitem id="menu_laser_game_operations"
+              name="Operations"
+              parent="menu_laser_game_root"
+              sequence="10"/>
+
+    <menuitem id="menu_laser_match"
+              name="Matches"
+              parent="menu_laser_game_operations"
+              action="laser_match_action"
+              sequence="10"/>
+
+    <menuitem id="menu_laser_game_player"
+              name="Players"
+              parent="menu_laser_game_operations"
+              action="laser_game_player_action"
+              sequence="20"/>
+
+    <menuitem id="menu_laser_game_team"
+              name="Teams"
+              parent="menu_laser_game_operations"
+              action="laser_game_team_action"
+              sequence="30"/>
+
+    <menuitem id="menu_laser_game_configuration"
+              name="Configuration"
+              parent="menu_laser_game_root"
+              sequence="90"/>
+
+    <menuitem id="menu_laser_arena"
+              name="Arenas"
+              parent="menu_laser_game_configuration"
+              action="laser_arena_action"
+              sequence="10"/>
+
+    <menuitem id="menu_laser_game_device"
+              name="Devices"
+              parent="menu_laser_game_configuration"
+              action="laser_game_device_action"
+              sequence="20"/>
+
+    <menuitem id="menu_laser_bridge"
+              name="BLE Bridges"
+              parent="menu_laser_game_configuration"
+              action="laser_bridge_action"
+              sequence="30"/>
+
+</odoo>

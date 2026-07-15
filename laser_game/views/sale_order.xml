@@ -1,0 +1,51 @@
+<odoo>
+
+    <record id="view_order_form_laser_game" model="ir.ui.view">
+        <field name="name">sale.order.form.laser.game</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='partner_id']" position="before">
+                <field name="arena_id"/>
+            </xpath>
+
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_laser_matches"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-crosshairs"
+                        invisible="not match_count">
+                    <field name="match_count" widget="statinfo" string="Matches"/>
+                </button>
+            </xpath>
+
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="match_state" invisible="1"/>
+                <field name="payment_status"/>
+            </xpath>
+
+            <xpath expr="//header" position="inside">
+                <button name="action_create_laser_match"
+                        type="object"
+                        string="Create Laser Match"
+                        invisible="match_count &gt; 0 or state not in ('sale','done')"/>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_laser_game" model="ir.ui.view">
+        <field name="name">sale.order.tree.laser.game</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_total']" position="before">
+                <field name="arena_id" optional="show"/>
+                <field name="match_state" optional="show"/>
+                <field name="payment_status" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
